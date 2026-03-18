@@ -1,7 +1,8 @@
+"use client";
 import React from 'react';
 import { motion } from 'motion/react';
 import { Globe, Users, Zap, Leaf, Sprout, Shield, Target, BookOpen, Compass, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
-import ScrollingGallery from '../components/ScrollingGallery';
+import ScrollingGallery from '@/src/components/ScrollingGallery';
 
 export default function Partnership() {
   return (

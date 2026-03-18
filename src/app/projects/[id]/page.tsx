@@ -1,5 +1,7 @@
+"use client";
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowLeft, Calendar, MapPin, CheckCircle2, TreeDeciduous, Sprout, Recycle, Users, DollarSign, Clock, FileText, TrendingUp, AlertCircle, Quote, Target } from 'lucide-react';
 
@@ -403,11 +405,15 @@ const projectsData = {
 };
 
 export default function ProjectDetail() {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
+  const router = useRouter();
   const project = projectsData[id as keyof typeof projectsData];
 
   if (!project) {
-    return <Navigate to="/projects" replace />;
+    if (typeof window !== 'undefined') {
+      router.push('/projects');
+    }
+    return null;
   }
 
   return (
@@ -423,7 +429,7 @@ export default function ProjectDetail() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-12 text-white">
           <div className="max-w-7xl mx-auto">
-            <Link to="/projects" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-6 transition-colors">
+            <Link href="/projects" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-6 transition-colors">
               <ArrowLeft size={20} /> Back to Projects
             </Link>
             <div className="flex items-center gap-4 mb-4">
@@ -714,7 +720,7 @@ export default function ProjectDetail() {
                   Your contribution helps us scale this initiative and reach more communities in Rwanda.
                 </p>
                 <Link 
-                  to="/donation"
+                  href="/donation"
                   className="w-full py-4 bg-nature hover:bg-white hover:text-primary text-white font-bold rounded-xl flex items-center justify-center transition-all"
                 >
                   Donate Now

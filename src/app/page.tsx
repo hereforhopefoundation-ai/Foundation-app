@@ -1,8 +1,10 @@
+"use client";
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, TreeDeciduous, Users, Sprout, Recycle, ChevronLeft, ChevronRight, Play, Check, Calendar } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { cn } from '@/src/lib/utils';
+import ScrollingGallery from '@/src/components/ScrollingGallery';
 
 const slides = [
   {
@@ -24,25 +26,25 @@ const slides = [
     desc: 'Empowering communities through innovative solutions in agriculture, nutrition, and environmental conservation.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=1920&h=1080',
+    image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auhref=format&fit=crop&q=80&w=1920&h=1080',
     tag: 'Food Systems',
     title: 'Resilient Food Systems for Africa',
     desc: 'Building sustainable and equitable food systems that nourish communities and protect our planet.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&q=80&w=1920&h=1080',
+    image: 'https://images.unsplash.com/photo-1490818387583-1baba5e638af?auhref=format&fit=crop&q=80&w=1920&h=1080',
     tag: 'Plant Based Foods',
     title: 'The Power of Plant-Based Nutrition',
     desc: 'Promoting diverse, locally-sourced plant-based diets to improve health and reduce environmental impact.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=1920&h=1080',
+    image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auhref=format&fit=crop&q=80&w=1920&h=1080',
     tag: 'Tree Planting',
     title: 'Restoring Landscapes, One Tree at a Time',
     desc: 'Massive reforestation efforts to combat climate change and restore biodiversity in Rwanda\'s Eastern Province.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&q=80&w=1920&h=1080',
+    image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auhref=format&fit=crop&q=80&w=1920&h=1080',
     tag: 'Wildlife Conservation',
     title: 'Protecting Africa\'s Rich Biodiversity',
     desc: 'Ensuring a future where wildlife and humans thrive together in balanced, protected ecosystems.'
@@ -94,8 +96,6 @@ const newsUpdates = [
     excerpt: 'The sun is warm on her back as Immaculate kneels beside the stone wall of her keyhole garden, gently twisting a ripe tomato from its vine.'
   }
 ];
-
-import ScrollingGallery from '../components/ScrollingGallery';
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -153,14 +153,14 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  to="/projects"
+                  href="/projects"
                   className="w-full sm:w-auto bg-nature hover:bg-primary text-white px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2 transition-all hover:scale-105"
                 >
                   Our Projects
                   <ArrowRight size={20} />
                 </Link>
                 <Link
-                  to="/donation"
+                  href="/donation"
                   className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition-all"
                 >
                   Support Our Mission
@@ -249,7 +249,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-8">
               <Link
-                to="/about"
+                href="/about"
                 className="bg-nature hover:bg-primary text-white px-8 py-4 rounded-lg font-bold transition-all"
               >
                 READ MORE
@@ -269,7 +269,7 @@ export default function Home() {
       <section className="flex flex-col lg:flex-row min-h-[600px]">
         <div className="lg:w-1/2 bg-primary text-white p-12 md:p-24 flex flex-col justify-center relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=1000" alt="pattern" className="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auhref=format&fit=crop&q=80&w=1000" alt="pattern" className="w-full h-full object-cover" />
           </div>
           <div className="relative z-10">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-nature mb-8 leading-tight">
@@ -343,13 +343,13 @@ export default function Home() {
 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link 
-                    to="/projects/climate-justice-prison"
+                    href="/projects/climate-justice-prison"
                     className="bg-primary text-white px-8 py-4 rounded-full font-bold text-center hover:bg-nature transition-all"
                   >
                     Learn More
                   </Link>
                   <Link 
-                    to="/partnership"
+                    href="/partnership"
                     className="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold text-center hover:bg-primary hover:text-white transition-all"
                   >
                     Partner With Us
@@ -404,7 +404,7 @@ export default function Home() {
             Join a network of dedicated change-makers. Whether you're a local resident or a global supporter, your hands and heart can help us plant the seeds of a greener, more resilient Rwanda.
           </p>
           <Link
-            to="/contact"
+            href="/contact"
             className="inline-block bg-nature hover:bg-white hover:text-primary text-white px-10 py-5 rounded-lg font-bold text-lg transition-all"
           >
             JOIN VOLUNTEER
@@ -423,7 +423,7 @@ export default function Home() {
               </p>
             </div>
             <Link
-              to="/blog"
+              href="/blog"
               className="bg-nature hover:bg-primary text-white px-10 py-4 rounded-lg font-bold transition-all shrink-0"
             >
               READ MORE
@@ -454,7 +454,7 @@ export default function Home() {
                   <p className="text-slate-500 mb-6 line-clamp-2">
                     {news.excerpt}
                   </p>
-                  <Link to={`/blog/${news.id}`} className="flex items-center gap-2 font-bold text-nature uppercase tracking-widest text-xs group-hover:gap-4 transition-all">
+                  <Link href={`/blog/${news.id}`} className="flex items-center gap-2 font-bold text-nature uppercase tracking-widest text-xs group-hover:gap-4 transition-all">
                     READ MORE <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -546,7 +546,7 @@ export default function Home() {
             ))}
           </div>
           <Link
-            to="/partnership"
+            href="/partnership"
             className="bg-white text-primary hover:bg-accent px-10 py-4 rounded-full font-bold text-lg transition-all"
           >
             Join the Movement

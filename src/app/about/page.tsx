@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Target, Eye, History, Award, ArrowRight, Quote, TrendingUp, PieChart as PieIcon, FileText, AlertCircle, Play, X } from 'lucide-react';
@@ -18,7 +19,7 @@ import {
   Bar,
   Legend
 } from 'recharts';
-import ScrollingGallery from '../components/ScrollingGallery';
+import ScrollingGallery from '@/src/components/ScrollingGallery';
 
 const growthData = [
   { year: '2024', trees: 27000, communities: 3 },

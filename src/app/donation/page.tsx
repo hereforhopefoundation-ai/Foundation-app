@@ -1,7 +1,8 @@
+"use client";
 import React from 'react';
 import { motion } from 'motion/react';
 import { Heart, ShieldCheck, Globe, Users, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const impactLevels = [
   { amount: '$25', impact: 'Plants 10 agro-forestry trees and supports a local farmer.' },
@@ -101,7 +102,7 @@ export default function Donation() {
               <p className="text-white/70 mb-8 leading-relaxed">
                 We are committed to accountability. 71.4% of our revenue goes directly to program services, ensuring your donation makes a real difference on the ground.
               </p>
-              <Link to="/about" className="inline-flex items-center gap-2 text-accent font-bold hover:gap-3 transition-all">
+              <Link href="/about" className="inline-flex items-center gap-2 text-accent font-bold hover:gap-3 transition-all">
                 View our Impact Report <ArrowRight size={20} />
               </Link>
             </div>

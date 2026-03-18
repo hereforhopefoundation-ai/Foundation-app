@@ -1,8 +1,11 @@
+"use client";
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Heart, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/src/lib/utils';
+import Image from 'next/image';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -18,7 +21,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,9 +34,9 @@ export default function Navbar() {
   // Close mobile menu on route change
   useEffect(() => {
     setIsOpen(false);
-  }, [location]);
+  }, [pathname]);
 
-  const isHome = location.pathname === '/';
+  const isHome = pathname === '/';
 
   return (
     <nav
@@ -43,7 +46,7 @@ export default function Navbar() {
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
           <img 
             src="https://lh3.googleusercontent.com/d/11NlyFs82ZQU0Ld5rjimVC7uVPYopXdY8" 
             alt="Here For Hope Foundation Logo" 
@@ -71,7 +74,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.path}
-              to={link.path}
+              href={link.path}
               className={cn(
                 "text-sm font-medium transition-colors hover:text-nature",
                 scrolled || !isHome ? "text-slate-700" : "text-white"
@@ -81,7 +84,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            to="/donation"
+            href="/donation"
             className="bg-nature hover:bg-primary text-white px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 transition-all hover:shadow-lg active:scale-95"
           >
             <Heart size={16} />
@@ -114,14 +117,14 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
-                  to={link.path}
+                  href={link.path}
                   className="text-lg font-display font-semibold text-slate-800 hover:text-nature py-2 border-b border-slate-50"
                 >
                   {link.name}
                 </Link>
               ))}
               <Link
-                to="/donation"
+                href="/donation"
                 className="bg-nature text-white px-6 py-4 rounded-xl text-center font-bold flex items-center justify-center gap-2 mt-2"
               >
                 <Heart size={20} />

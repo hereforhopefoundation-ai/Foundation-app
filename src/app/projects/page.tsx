@@ -1,7 +1,8 @@
+"use client";
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TreeDeciduous, Sprout, Recycle, Users, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const projects = [
   {
@@ -229,7 +230,7 @@ export default function Projects() {
                   {project.description}
                 </p>
                 <Link 
-                  to={`/projects/${project.id}`}
+                  href={`/projects/${project.id}`}
                   className="inline-flex items-center gap-2 font-bold text-nature hover:gap-3 transition-all"
                 >
                   View Project Details <ArrowUpRight size={20} />

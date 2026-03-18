@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Globe, ArrowRight } from 'lucide-react';
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand & Mission */}
         <div className="space-y-6">
-          <Link to="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <img 
               src="https://lh3.googleusercontent.com/d/11NlyFs82ZQU0Ld5rjimVC7uVPYopXdY8" 
               alt="Here For Hope Foundation Logo" 
@@ -43,13 +43,13 @@ export default function Footer() {
         <div>
           <h4 className="font-display font-bold text-lg mb-6">Quick Links</h4>
           <ul className="space-y-4">
-            <li><Link to="/about" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> About Us</Link></li>
-            <li><Link to="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Our Projects</Link></li>
-            <li><Link to="/gallery" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Media Gallery</Link></li>
-            <li><Link to="/reports" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Our Reports</Link></li>
-            <li><Link to="/blog" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> News & Blog</Link></li>
-            <li><Link to="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Earth Focus Network</Link></li>
-            <li><Link to="/contact" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Contact Us</Link></li>
+            <li><Link href="/about" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> About Us</Link></li>
+            <li><Link href="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Our Projects</Link></li>
+            <li><Link href="/gallery" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Media Gallery</Link></li>
+            <li><Link href="/reports" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Our Reports</Link></li>
+            <li><Link href="/blog" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> News & Blog</Link></li>
+            <li><Link href="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Earth Focus Network</Link></li>
+            <li><Link href="/contact" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Contact Us</Link></li>
           </ul>
         </div>
 
@@ -57,11 +57,11 @@ export default function Footer() {
         <div>
           <h4 className="font-display font-bold text-lg mb-6">Our Focus</h4>
           <ul className="space-y-4">
-            <li><Link to="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Reforestation</Link></li>
-            <li><Link to="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Climate Smart Ag</Link></li>
-            <li><Link to="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Youth Empowerment</Link></li>
-            <li><Link to="/donation" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Support Our Work</Link></li>
-            <li><Link to="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Join the Network</Link></li>
+            <li><Link href="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Reforestation</Link></li>
+            <li><Link href="/projects" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Climate Smart Ag</Link></li>
+            <li><Link href="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Youth Empowerment</Link></li>
+            <li><Link href="/donation" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Support Our Work</Link></li>
+            <li><Link href="/partnership" className="text-white/70 hover:text-white transition-colors flex items-center gap-2"><ArrowRight size={14} /> Join the Network</Link></li>
           </ul>
         </div>
 

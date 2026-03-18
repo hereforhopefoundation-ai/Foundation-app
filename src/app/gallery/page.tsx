@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Maximize2, Camera, ChevronLeft, ChevronRight, ExternalLink, ArrowRight } from 'lucide-react';
@@ -6,43 +7,43 @@ const externalGalleries = [
   {
     title: "Umuganda for Future: Agroforestry Lessons",
     url: "https://hereforhopefoundation39.pixieset.com/umugandaforfuturelivingthelessionsofagroforestry/",
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auhref=format&fit=crop&q=80&w=800",
     date: "2025"
   },
   {
     title: "Eco Green and Food Security",
     url: "https://hereforhopefoundation39.pixieset.com/ecogreenandfood/",
-    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auhref=format&fit=crop&q=80&w=800",
     date: "2025"
   },
   {
     title: "EP Gisubizo Eco Green Initiative",
     url: "https://hereforhopefoundation39.pixieset.com/epgisubizoecogreeninitiative/",
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auhref=format&fit=crop&q=80&w=800",
     date: "2025"
   },
   {
     title: "Foundation General Collection",
     url: "https://galleries.pixieset.com/collections/100557174/sets/144062728",
-    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?auhref=format&fit=crop&q=80&w=800",
     date: "2024-2025"
   },
   {
     title: "Youth Climate Adaptation Day 2024",
     url: "https://hereforhopefoundation.pixieset.com/umuganda4youthclimateadapatationday2024/",
-    image: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auhref=format&fit=crop&q=80&w=800",
     date: "August 2024"
   },
   {
     title: "UR Event: Climate Adaptation Drive",
     url: "https://hereforhopefoundation.pixieset.com/ureventumuganda4youthclimateadaptation/",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auhref=format&fit=crop&q=80&w=800",
     date: "2024"
   },
   {
     title: "Umuganda: Kayonza Gatebe Village",
     url: "https://hereforhopefoundation.pixieset.com/umugandakayonzagatebevillage/",
-    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auhref=format&fit=crop&q=80&w=800",
     date: "2024"
   }
 ];
@@ -147,7 +148,7 @@ export default function Gallery() {
       {/* Header */}
       <section className="bg-primary py-24 px-6 text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=1920" alt="pattern" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auhref=format&fit=crop&q=80&w=1920" alt="pattern" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div

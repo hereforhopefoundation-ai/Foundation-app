@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import { motion } from 'motion/react';
 import { FileText, Download, Calendar, ArrowRight, Shield, Clock } from 'lucide-react';

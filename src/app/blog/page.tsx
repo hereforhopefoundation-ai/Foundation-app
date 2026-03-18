@@ -1,7 +1,8 @@
+"use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, User, ArrowRight, Search, Tag, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { cn } from '@/src/lib/utils';
 
 const categories = [
@@ -77,7 +78,7 @@ const blogPosts = [
     category: "Success Stories",
     date: "March 9, 2026",
     author: "H4H Team",
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200&h=600"
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auhref=format&fit=crop&q=80&w=1200&h=600"
   },
   {
     id: 14,
@@ -95,7 +96,7 @@ const blogPosts = [
     category: "Success Stories",
     date: "August 6, 2025",
     author: "H4H Team",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=1200&h=600"
+    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auhref=format&fit=crop&q=80&w=1200&h=600"
   },
   {
     id: 16,
@@ -240,7 +241,7 @@ export default function Blog() {
                         {post.excerpt}
                       </p>
                       <Link 
-                        to={`/blog/${post.id}`}
+                        href={`/blog/${post.id}`}
                         className="inline-flex items-center gap-2 font-bold text-primary hover:text-nature transition-colors group/link"
                       >
                         Read More 

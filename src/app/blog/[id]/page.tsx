@@ -1,5 +1,7 @@
+"use client";
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Calendar, User, ArrowLeft, Share2, Facebook, Twitter, Linkedin, Play } from 'lucide-react';
 import Markdown from 'react-markdown';
@@ -230,7 +232,7 @@ const blogPostsData: Record<string, any> = {
     date: "March 9, 2026",
     author: "H4H Team",
     category: "Success Stories",
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200&h=600",
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auhref=format&fit=crop&q=80&w=1200&h=600",
     content: [
       "It began with a simple, heartbreaking question: \"Are we going to die of hunger like Auntie?\" This question, asked by a child in Rwanda's Eastern Province, encapsulates the daily reality for far too many families. It is a question that the Here For Hope Foundation is determined to answer with action, innovation, and an unshakeable belief in a better future.",
       "We are thrilled to share a significant step in that journey. Recently, our team had the honour of participating in the Global Plant-Based School Food Network meeting, a virtual gathering of changemakers from around the world. Facilitated by the dedicated teams at ProVeg International-UK, with inspiring participants like Friends of the Earth, the meeting was a powerful reminder that our work in Rwanda is part of a global movement.",
@@ -302,11 +304,11 @@ const blogPostsData: Record<string, any> = {
     date: "August 6, 2025",
     author: "H4H Team",
     category: "Success Stories",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=1200&h=600",
+    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auhref=format&fit=crop&q=80&w=1200&h=600",
     content: [
       "In the world of grassroots development, few validations carry as much weight as an endorsement from a national authority. It signifies trust, credibility, and the alignment of local action with national strategy. That is why we are thrilled to announce a landmark moment for the Here For Hope Foundation.",
       "On 6th August 2025, we received an official communication from the Rwanda Environment Management Authority (REMA) —the government body responsible for environmental protection and climate action in Rwanda. In a letter addressed to our Executive Director, BIGIRIMANA Feston, REMA formally expressed its willingness to collaborate with our foundation to enhance climate resilience in the Eastern Province.",
-      "![Partnership Infographic](https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200&h=600)\n\n*Our partnership framework with REMA focuses on technical advisory, scientific guidance, and national alignment.*",
+      "![Partnership Infographic](https://images.unsplash.com/photo-1460925895917-afdab827c52f?auhref=format&fit=crop&q=80&w=1200&h=600)\n\n*Our partnership framework with REMA focuses on technical advisory, scientific guidance, and national alignment.*",
       "The Letter: A Recognition of Impact",
       "The correspondence, referenced as N°.:1342/AMEAMU/2025, was a response to our request for collaborative engagement. In it, REMA states:",
       "\"The Rwanda Environment Management Authority (REMA) commends the Here for Hope Foundation for its commitment to promoting climate resilience through scalable reforestation, agroforestry practices, and community-driven climate initiatives in the region. We are pleased to express REMA's willingness to collaborate by offering technical support, particularly through advisory services and the provision of relevant expertise to support the effective implementation of your project.\"",
@@ -335,12 +337,16 @@ const blogPostsData: Record<string, any> = {
 
 // BlogDetail component
 export default function BlogDetail() {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
+  const router = useRouter();
   const [selectedImage, setSelectedImage] = React.useState<string | null>(null);
   const post = id ? blogPostsData[id] : null;
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    if (typeof window !== 'undefined') {
+      router.push('/blog');
+    }
+    return null;
   }
 
   return (
@@ -446,7 +452,7 @@ export default function BlogDetail() {
             </div>
           )}
           <Link 
-            to="/blog" 
+            href="/blog" 
             className="inline-flex items-center gap-2 text-nature font-bold mb-12 hover:gap-3 transition-all"
           >
             <ArrowLeft size={20} />
@@ -553,7 +559,7 @@ export default function BlogDetail() {
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl font-display font-bold text-primary mb-12">More from Here For Hope</h2>
           <Link 
-            to="/blog"
+            href="/blog"
             className="inline-block bg-primary text-white px-10 py-4 rounded-full font-bold hover:bg-nature transition-all"
           >
             Explore All Stories

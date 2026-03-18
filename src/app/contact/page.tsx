@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send, MessageSquare, ArrowRight, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
